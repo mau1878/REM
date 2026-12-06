@@ -76,5 +76,10 @@ jobs:
             echo "Sin cambios en data/"
           else
             git commit -m "data: actualizacion $(date -u +%F)"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase -X theirs origin main && git push && exit 0
+              sleep 5
+            done
+            echo "No se pudo pushear tras 3 intentos"
+            exit 1
           fi
