@@ -124,6 +124,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-08-01,BASE_MONETARIA,47451537.0,Base monetaria (fin de mes),ARS mn,BCRA,stock,last
 2026-09-01,BASE_MONETARIA,46909419.0,Base monetaria (fin de mes),ARS mn,BCRA,stock,last
 2026-10-01,BASE_MONETARIA,47321620.0,Base monetaria (fin de mes),ARS mn,BCRA,stock,last
+2026-11-01,BASE_MONETARIA,49208724.0,Base monetaria (fin de mes),ARS mn,BCRA,stock,last
 2016-06-01,BRECHA_BLUE,1.495514084587405,Brecha entre dólar blue y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
 2016-07-01,BRECHA_BLUE,1.6235405084816883,Brecha entre dólar blue y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
 2016-08-01,BRECHA_BLUE,2.2314819389596505,Brecha entre dólar blue y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
@@ -249,6 +250,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-08-01,BRECHA_BLUE,3.2537727627312187,Brecha entre dólar blue y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
 2026-09-01,BRECHA_BLUE,2.4757824280178555,Brecha entre dólar blue y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
 2026-10-01,BRECHA_BLUE,2.1378628067028727,Brecha entre dólar blue y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
+2026-11-01,BRECHA_BLUE,3.1700769001645352,Brecha entre dólar blue y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
 2016-06-01,BRECHA_CCL,0.8661465343257758,Brecha entre dólar CCL y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
 2016-07-01,BRECHA_CCL,0.9043010130420382,Brecha entre dólar CCL y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
 2016-08-01,BRECHA_CCL,0.5749247113046029,Brecha entre dólar CCL y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
@@ -374,6 +376,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-08-01,BRECHA_CCL,5.812526142845375,Brecha entre dólar CCL y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
 2026-09-01,BRECHA_CCL,5.622508461305662,Brecha entre dólar CCL y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
 2026-10-01,BRECHA_CCL,6.857873505336006,Brecha entre dólar CCL y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
+2026-11-01,BRECHA_CCL,9.189857326862155,Brecha entre dólar CCL y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
 2018-10-01,BRECHA_MEP,-0.2680610374888574,Brecha entre dólar MEP y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
 2018-11-01,BRECHA_MEP,0.41418045593288283,Brecha entre dólar MEP y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
 2018-12-01,BRECHA_MEP,0.3904290805652201,Brecha entre dólar MEP y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
@@ -471,6 +474,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-08-01,BRECHA_MEP,2.1307027661724485,Brecha entre dólar MEP y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
 2026-09-01,BRECHA_MEP,1.658650490580409,Brecha entre dólar MEP y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
 2026-10-01,BRECHA_MEP,1.6861282027987394,Brecha entre dólar MEP y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
+2026-11-01,BRECHA_MEP,3.4859924242790066,Brecha entre dólar MEP y mayorista oficial (promedio del mes),%,Calculada: CCL (ArgentinaDatos) / mayorista (BCRA),indicador,mean
 2016-06-01,BRL_USD,3.4234454545454542,"Real brasileño por dólar (FRED DEXBZUS, promedio del mes; más alto = real más débil)",BRL por USD,FRED (St. Louis Fed),precio,mean
 2016-07-01,BRL_USD,3.2781399999999996,"Real brasileño por dólar (FRED DEXBZUS, promedio del mes; más alto = real más débil)",BRL por USD,FRED (St. Louis Fed),precio,mean
 2016-08-01,BRL_USD,3.2085521739130436,"Real brasileño por dólar (FRED DEXBZUS, promedio del mes; más alto = real más débil)",BRL por USD,FRED (St. Louis Fed),precio,mean
@@ -596,6 +600,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-08-01,BRL_USD,5.1552,"Real brasileño por dólar (FRED DEXBZUS, promedio del mes; más alto = real más débil)",BRL por USD,FRED (St. Louis Fed),precio,mean
 2026-09-01,BRL_USD,5.143309523809523,"Real brasileño por dólar (FRED DEXBZUS, promedio del mes; más alto = real más débil)",BRL por USD,FRED (St. Louis Fed),precio,mean
 2026-10-01,BRL_USD,5.129785714285714,"Real brasileño por dólar (FRED DEXBZUS, promedio del mes; más alto = real más débil)",BRL por USD,FRED (St. Louis Fed),precio,mean
+2026-11-01,BRL_USD,5.665933333333333,"Real brasileño por dólar (FRED DEXBZUS, promedio del mes; más alto = real más débil)",BRL por USD,FRED (St. Louis Fed),precio,mean
 2016-06-01,CANJE,-2320.6786,Operaciones de canje por transferencias con el exterior,USD mn,"datos.gob.ar (Balance Cambiario, BCRA)",flujo,none
 2016-07-01,CANJE,-735.61,Operaciones de canje por transferencias con el exterior,USD mn,"datos.gob.ar (Balance Cambiario, BCRA)",flujo,none
 2016-08-01,CANJE,-315.917,Operaciones de canje por transferencias con el exterior,USD mn,"datos.gob.ar (Balance Cambiario, BCRA)",flujo,none
@@ -2320,6 +2325,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-08-01,COMPRAS_BCRA,770.2,"Compras de divisas del BCRA (variación de reservas por compra de divisas, suma del mes)",USD mn,BCRA,flujo,sum
 2026-09-01,COMPRAS_BCRA,473.5,"Compras de divisas del BCRA (variación de reservas por compra de divisas, suma del mes)",USD mn,BCRA,flujo,sum
 2026-10-01,COMPRAS_BCRA,1396.0,"Compras de divisas del BCRA (variación de reservas por compra de divisas, suma del mes)",USD mn,BCRA,flujo,sum
+2026-11-01,COMPRAS_BCRA,518.3574,"Compras de divisas del BCRA (variación de reservas por compra de divisas, suma del mes)",USD mn,BCRA,flujo,sum
 2016-06-01,DEPOSITOS_PRIV_TOTAL,1005230.0,Depósitos totales del sector privado (fin de mes),ARS mn,BCRA,stock,last
 2016-07-01,DEPOSITOS_PRIV_TOTAL,1010198.0,Depósitos totales del sector privado (fin de mes),ARS mn,BCRA,stock,last
 2016-08-01,DEPOSITOS_PRIV_TOTAL,1019724.0,Depósitos totales del sector privado (fin de mes),ARS mn,BCRA,stock,last
@@ -2443,8 +2449,9 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-06-01,DEPOSITOS_PRIV_TOTAL,126553153.0,Depósitos totales del sector privado (fin de mes),ARS mn,BCRA,stock,last
 2026-07-01,DEPOSITOS_PRIV_TOTAL,125027167.0,Depósitos totales del sector privado (fin de mes),ARS mn,BCRA,stock,last
 2026-08-01,DEPOSITOS_PRIV_TOTAL,126081167.0,Depósitos totales del sector privado (fin de mes),ARS mn,BCRA,stock,last
-2026-09-01,DEPOSITOS_PRIV_TOTAL,128779058.0,Depósitos totales del sector privado (fin de mes),ARS mn,BCRA,stock,last
-2026-10-01,DEPOSITOS_PRIV_TOTAL,130000442.0,Depósitos totales del sector privado (fin de mes),ARS mn,BCRA,stock,last
+2026-09-01,DEPOSITOS_PRIV_TOTAL,128779300.0,Depósitos totales del sector privado (fin de mes),ARS mn,BCRA,stock,last
+2026-10-01,DEPOSITOS_PRIV_TOTAL,130495888.0,Depósitos totales del sector privado (fin de mes),ARS mn,BCRA,stock,last
+2026-11-01,DEPOSITOS_PRIV_TOTAL,132505425.0,Depósitos totales del sector privado (fin de mes),ARS mn,BCRA,stock,last
 2016-06-01,DEPOSITOS_USD_PRIV,11962.0,Depósitos en dólares del sector privado no financiero (fin de mes),USD mn,BCRA,stock,last
 2016-07-01,DEPOSITOS_USD_PRIV,12313.0,Depósitos en dólares del sector privado no financiero (fin de mes),USD mn,BCRA,stock,last
 2016-08-01,DEPOSITOS_USD_PRIV,12690.0,Depósitos en dólares del sector privado no financiero (fin de mes),USD mn,BCRA,stock,last
@@ -2570,6 +2577,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-08-01,DEPOSITOS_USD_PRIV,40888.0,Depósitos en dólares del sector privado no financiero (fin de mes),USD mn,BCRA,stock,last
 2026-09-01,DEPOSITOS_USD_PRIV,41968.0,Depósitos en dólares del sector privado no financiero (fin de mes),USD mn,BCRA,stock,last
 2026-10-01,DEPOSITOS_USD_PRIV,42883.0,Depósitos en dólares del sector privado no financiero (fin de mes),USD mn,BCRA,stock,last
+2026-11-01,DEPOSITOS_USD_PRIV,44189.0,Depósitos en dólares del sector privado no financiero (fin de mes),USD mn,BCRA,stock,last
 2016-06-01,DOLAR_BLUE,14.3,"Dólar blue (promedio del mes, precio de venta)",ARS por USD,ArgentinaDatos (terceros),precio,mean
 2016-07-01,DOLAR_BLUE,15.096774193548388,"Dólar blue (promedio del mes, precio de venta)",ARS por USD,ArgentinaDatos (terceros),precio,mean
 2016-08-01,DOLAR_BLUE,15.129032258064516,"Dólar blue (promedio del mes, precio de venta)",ARS por USD,ArgentinaDatos (terceros),precio,mean
@@ -2695,6 +2703,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-08-01,DOLAR_BLUE,1548.0645161290322,"Dólar blue (promedio del mes, precio de venta)",ARS por USD,ArgentinaDatos (terceros),precio,mean
 2026-09-01,DOLAR_BLUE,1550.6666666666667,"Dólar blue (promedio del mes, precio de venta)",ARS por USD,ArgentinaDatos (terceros),precio,mean
 2026-10-01,DOLAR_BLUE,1556.6129032258063,"Dólar blue (promedio del mes, precio de venta)",ARS por USD,ArgentinaDatos (terceros),precio,mean
+2026-11-01,DOLAR_BLUE,1613.1666666666667,"Dólar blue (promedio del mes, precio de venta)",ARS por USD,ArgentinaDatos (terceros),precio,mean
 2016-06-01,DOLAR_CCL,14.192,"Dólar CCL (promedio del mes, precio de venta)",ARS por USD,ArgentinaDatos (terceros),precio,mean
 2016-07-01,DOLAR_CCL,15.050645161290323,"Dólar CCL (promedio del mes, precio de venta)",ARS por USD,ArgentinaDatos (terceros),precio,mean
 2016-08-01,DOLAR_CCL,14.930322580645162,"Dólar CCL (promedio del mes, precio de venta)",ARS por USD,ArgentinaDatos (terceros),precio,mean
@@ -2820,6 +2829,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-08-01,DOLAR_CCL,1585.9451612903229,"Dólar CCL (promedio del mes, precio de venta)",ARS por USD,ArgentinaDatos (terceros),precio,mean
 2026-09-01,DOLAR_CCL,1598.97,"Dólar CCL (promedio del mes, precio de venta)",ARS por USD,ArgentinaDatos (terceros),precio,mean
 2026-10-01,DOLAR_CCL,1628.9580645161288,"Dólar CCL (promedio del mes, precio de venta)",ARS por USD,ArgentinaDatos (terceros),precio,mean
+2026-11-01,DOLAR_CCL,1711.286666666667,"Dólar CCL (promedio del mes, precio de venta)",ARS por USD,ArgentinaDatos (terceros),precio,mean
 2018-10-01,DOLAR_MEP,36.51,"Dólar MEP (promedio del mes, precio de venta; datos desde oct-2018)",ARS por USD,ArgentinaDatos (terceros),precio,mean
 2018-11-01,DOLAR_MEP,36.51866666666667,"Dólar MEP (promedio del mes, precio de venta; datos desde oct-2018)",ARS por USD,ArgentinaDatos (terceros),precio,mean
 2018-12-01,DOLAR_MEP,38.033225806451604,"Dólar MEP (promedio del mes, precio de venta; datos desde oct-2018)",ARS por USD,ArgentinaDatos (terceros),precio,mean
@@ -2917,6 +2927,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-08-01,DOLAR_MEP,1531.6903225806452,"Dólar MEP (promedio del mes, precio de venta; datos desde oct-2018)",ARS por USD,ArgentinaDatos (terceros),precio,mean
 2026-09-01,DOLAR_MEP,1539.44,"Dólar MEP (promedio del mes, precio de venta; datos desde oct-2018)",ARS por USD,ArgentinaDatos (terceros),precio,mean
 2026-10-01,DOLAR_MEP,1551.1580645161291,"Dólar MEP (promedio del mes, precio de venta; datos desde oct-2018)",ARS por USD,ArgentinaDatos (terceros),precio,mean
+2026-11-01,DOLAR_MEP,1626.7,"Dólar MEP (promedio del mes, precio de venta; datos desde oct-2018)",ARS por USD,ArgentinaDatos (terceros),precio,mean
 2016-06-01,DOLAR_OFICIAL,14.14075,"Dólar mayorista oficial, Com. A 3500 (promedio del mes)",ARS por USD,BCRA,precio,mean
 2016-07-01,DOLAR_OFICIAL,14.909384999999997,"Dólar mayorista oficial, Com. A 3500 (promedio del mes)",ARS por USD,BCRA,precio,mean
 2016-08-01,DOLAR_OFICIAL,14.849809090909092,"Dólar mayorista oficial, Com. A 3500 (promedio del mes)",ARS por USD,BCRA,precio,mean
@@ -3042,6 +3053,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-08-01,DOLAR_OFICIAL,1499.962935,"Dólar mayorista oficial, Com. A 3500 (promedio del mes)",ARS por USD,BCRA,precio,mean
 2026-09-01,DOLAR_OFICIAL,1513.8869727272725,"Dólar mayorista oficial, Com. A 3500 (promedio del mes)",ARS por USD,BCRA,precio,mean
 2026-10-01,DOLAR_OFICIAL,1525.0191428571427,"Dólar mayorista oficial, Com. A 3500 (promedio del mes)",ARS por USD,BCRA,precio,mean
+2026-11-01,DOLAR_OFICIAL,1566.9082411764705,"Dólar mayorista oficial, Com. A 3500 (promedio del mes)",ARS por USD,BCRA,precio,mean
 2016-06-01,DXY_AMPLIO,111.55962727272727,"Índice amplio del dólar de EE.UU. contra monedas de socios comerciales (FRED DTWEXBGS, promedio del mes)",índice ene-2006=100,FRED (St. Louis Fed),precio,mean
 2016-07-01,DXY_AMPLIO,112.47729000000001,"Índice amplio del dólar de EE.UU. contra monedas de socios comerciales (FRED DTWEXBGS, promedio del mes)",índice ene-2006=100,FRED (St. Louis Fed),precio,mean
 2016-08-01,DXY_AMPLIO,111.43836956521741,"Índice amplio del dólar de EE.UU. contra monedas de socios comerciales (FRED DTWEXBGS, promedio del mes)",índice ene-2006=100,FRED (St. Louis Fed),precio,mean
@@ -3167,6 +3179,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-08-01,DXY_AMPLIO,118.85122857142856,"Índice amplio del dólar de EE.UU. contra monedas de socios comerciales (FRED DTWEXBGS, promedio del mes)",índice ene-2006=100,FRED (St. Louis Fed),precio,mean
 2026-09-01,DXY_AMPLIO,119.21522380952382,"Índice amplio del dólar de EE.UU. contra monedas de socios comerciales (FRED DTWEXBGS, promedio del mes)",índice ene-2006=100,FRED (St. Louis Fed),precio,mean
 2026-10-01,DXY_AMPLIO,121.47814285714284,"Índice amplio del dólar de EE.UU. contra monedas de socios comerciales (FRED DTWEXBGS, promedio del mes)",índice ene-2006=100,FRED (St. Louis Fed),precio,mean
+2026-11-01,DXY_AMPLIO,122.71096111111109,"Índice amplio del dólar de EE.UU. contra monedas de socios comerciales (FRED DTWEXBGS, promedio del mes)",índice ene-2006=100,FRED (St. Louis Fed),precio,mean
 2016-06-01,EXPO_COBRE,66.0,Exportaciones de mineral de cobre y concentrados (FOB),USD mn,"datos.gob.ar (INDEC, Intercambio Comercial Argentino)",flujo,none
 2016-07-01,EXPO_COBRE,119.0,Exportaciones de mineral de cobre y concentrados (FOB),USD mn,"datos.gob.ar (INDEC, Intercambio Comercial Argentino)",flujo,none
 2016-08-01,EXPO_COBRE,72.0,Exportaciones de mineral de cobre y concentrados (FOB),USD mn,"datos.gob.ar (INDEC, Intercambio Comercial Argentino)",flujo,none
@@ -4774,6 +4787,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-08-01,FED_FUNDS,3.629999999999999,"Tasa de fondos federales efectiva (FRED DFF, promedio del mes)",%,FRED (St. Louis Fed),indicador,mean
 2026-09-01,FED_FUNDS,3.7466666666666657,"Tasa de fondos federales efectiva (FRED DFF, promedio del mes)",%,FRED (St. Louis Fed),indicador,mean
 2026-10-01,FED_FUNDS,3.879999999999999,"Tasa de fondos federales efectiva (FRED DFF, promedio del mes)",%,FRED (St. Louis Fed),indicador,mean
+2026-11-01,FED_FUNDS,3.8803333333333327,"Tasa de fondos federales efectiva (FRED DFF, promedio del mes)",%,FRED (St. Louis Fed),indicador,mean
 2016-06-01,FMI_TOTAL,0.0,Operaciones con el FMI (total),USD mn,"datos.gob.ar (Balance Cambiario, BCRA)",flujo,none
 2016-07-01,FMI_TOTAL,0.0,Operaciones con el FMI (total),USD mn,"datos.gob.ar (Balance Cambiario, BCRA)",flujo,none
 2016-08-01,FMI_TOTAL,0.0,Operaciones con el FMI (total),USD mn,"datos.gob.ar (Balance Cambiario, BCRA)",flujo,none
@@ -5888,8 +5902,9 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-06-01,M2,94883544.0,M2 (fin de mes),ARS mn,BCRA,stock,last
 2026-07-01,M2,95273506.0,M2 (fin de mes),ARS mn,BCRA,stock,last
 2026-08-01,M2,95499495.0,M2 (fin de mes),ARS mn,BCRA,stock,last
-2026-09-01,M2,96198369.0,M2 (fin de mes),ARS mn,BCRA,stock,last
-2026-10-01,M2,96432055.0,M2 (fin de mes),ARS mn,BCRA,stock,last
+2026-09-01,M2,96199505.0,M2 (fin de mes),ARS mn,BCRA,stock,last
+2026-10-01,M2,96787437.0,M2 (fin de mes),ARS mn,BCRA,stock,last
+2026-11-01,M2,103332504.0,M2 (fin de mes),ARS mn,BCRA,stock,last
 2016-06-01,ORG_BILAT_TOTAL,115.26959999999995,Préstamos de otros organismos internacionales y bilaterales (total),USD mn,"datos.gob.ar (Balance Cambiario, BCRA)",flujo,none
 2016-07-01,ORG_BILAT_TOTAL,-1551.8185999999987,Préstamos de otros organismos internacionales y bilaterales (total),USD mn,"datos.gob.ar (Balance Cambiario, BCRA)",flujo,none
 2016-08-01,ORG_BILAT_TOTAL,-97.52219999999944,Préstamos de otros organismos internacionales y bilaterales (total),USD mn,"datos.gob.ar (Balance Cambiario, BCRA)",flujo,none
@@ -6365,7 +6380,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2025-01-01,PRECIO_COBRE,8976.68043478261,"Precio internacional del cobre (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
 2025-02-01,PRECIO_COBRE,9330.975,"Precio internacional del cobre (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
 2025-03-01,PRECIO_COBRE,9735.823333333332,"Precio internacional del cobre (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
-2025-04-01,PRECIO_COBRE,9172.69590909091,"Precio internacional del cobre (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
+2025-04-01,PRECIO_COBRE,9172.6959090909,"Precio internacional del cobre (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
 2025-05-01,PRECIO_COBRE,9531.200909090909,"Precio internacional del cobre (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
 2025-06-01,PRECIO_COBRE,9835.068095238095,"Precio internacional del cobre (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
 2025-07-01,PRECIO_COBRE,9770.580434782609,"Precio internacional del cobre (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
@@ -6383,6 +6398,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-07-01,PRECIO_COBRE,13542.82086956522,"Precio internacional del cobre (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
 2026-08-01,PRECIO_COBRE,14331.26476190476,"Precio internacional del cobre (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
 2026-09-01,PRECIO_COBRE,14473.05590909091,"Precio internacional del cobre (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
+2026-10-01,PRECIO_COBRE,14507.9736363636,"Precio internacional del cobre (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
 2016-06-01,PRECIO_SOJA,421.2289417159091,"Precio internacional de la soja (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
 2016-07-01,PRECIO_SOJA,390.4018125,"Precio internacional de la soja (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
 2016-08-01,PRECIO_SOJA,370.3165877934783,"Precio internacional de la soja (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
@@ -6507,6 +6523,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-07-01,PRECIO_SOJA,442.4505721529122,"Precio internacional de la soja (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
 2026-08-01,PRECIO_SOJA,449.043925962608,"Precio internacional de la soja (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
 2026-09-01,PRECIO_SOJA,481.7223363582059,"Precio internacional de la soja (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
+2026-10-01,PRECIO_SOJA,458.8316234249,"Precio internacional de la soja (FRED/FMI, promedio mensual)",USD por tonelada,FRED (St. Louis Fed),precio,none
 2016-06-01,PRECIO_WTI,48.76,"Petróleo WTI (FRED, promedio mensual)",USD por barril,FRED (St. Louis Fed),precio,none
 2016-07-01,PRECIO_WTI,44.65,"Petróleo WTI (FRED, promedio mensual)",USD por barril,FRED (St. Louis Fed),precio,none
 2016-08-01,PRECIO_WTI,44.72,"Petróleo WTI (FRED, promedio mensual)",USD por barril,FRED (St. Louis Fed),precio,none
@@ -6632,6 +6649,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-08-01,PRECIO_WTI,83.9,"Petróleo WTI (FRED, promedio mensual)",USD por barril,FRED (St. Louis Fed),precio,none
 2026-09-01,PRECIO_WTI,97.31,"Petróleo WTI (FRED, promedio mensual)",USD por barril,FRED (St. Louis Fed),precio,none
 2026-10-01,PRECIO_WTI,102.07,"Petróleo WTI (FRED, promedio mensual)",USD por barril,FRED (St. Louis Fed),precio,none
+2026-11-01,PRECIO_WTI,89.38,"Petróleo WTI (FRED, promedio mensual)",USD por barril,FRED (St. Louis Fed),precio,none
 2016-06-01,PRESTAMOS_EGR,1564.5346,"Préstamos financieros, títulos de deuda y líneas de crédito: egresos",USD mn,"datos.gob.ar (Balance Cambiario, BCRA)",flujo,none
 2016-07-01,PRESTAMOS_EGR,1283.0583,"Préstamos financieros, títulos de deuda y líneas de crédito: egresos",USD mn,"datos.gob.ar (Balance Cambiario, BCRA)",flujo,none
 2016-08-01,PRESTAMOS_EGR,1027.6153,"Préstamos financieros, títulos de deuda y líneas de crédito: egresos",USD mn,"datos.gob.ar (Balance Cambiario, BCRA)",flujo,none
@@ -7249,6 +7267,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-08-01,RESERVAS_BRUTAS,48259.0,Reservas internacionales (fin de mes),USD mn,BCRA,stock,last
 2026-09-01,RESERVAS_BRUTAS,46092.0,Reservas internacionales (fin de mes),USD mn,BCRA,stock,last
 2026-10-01,RESERVAS_BRUTAS,48565.0,Reservas internacionales (fin de mes),USD mn,BCRA,stock,last
+2026-11-01,RESERVAS_BRUTAS,47434.0,Reservas internacionales (fin de mes),USD mn,BCRA,stock,last
 2016-06-01,RIESGO_PAIS,518.0,Riesgo país (fin de mes),pb,ArgentinaDatos (terceros),indicador,last
 2016-07-01,RIESGO_PAIS,521.0,Riesgo país (fin de mes),pb,ArgentinaDatos (terceros),indicador,last
 2016-08-01,RIESGO_PAIS,454.0,Riesgo país (fin de mes),pb,ArgentinaDatos (terceros),indicador,last
@@ -7374,6 +7393,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-08-01,RIESGO_PAIS,512.0,Riesgo país (fin de mes),pb,ArgentinaDatos (terceros),indicador,last
 2026-09-01,RIESGO_PAIS,607.0,Riesgo país (fin de mes),pb,ArgentinaDatos (terceros),indicador,last
 2026-10-01,RIESGO_PAIS,787.0,Riesgo país (fin de mes),pb,ArgentinaDatos (terceros),indicador,last
+2026-11-01,RIESGO_PAIS,985.0,Riesgo país (fin de mes),pb,ArgentinaDatos (terceros),indicador,last
 2016-06-01,SF_FAE,-87.312816,Formación de activos externos del sector financiero (PGC),USD mn,"datos.gob.ar (Balance Cambiario, BCRA)",flujo,none
 2016-07-01,SF_FAE,-4.86645,Formación de activos externos del sector financiero (PGC),USD mn,"datos.gob.ar (Balance Cambiario, BCRA)",flujo,none
 2016-08-01,SF_FAE,81.073491,Formación de activos externos del sector financiero (PGC),USD mn,"datos.gob.ar (Balance Cambiario, BCRA)",flujo,none
@@ -7868,6 +7888,7 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-08-01,TASA_10Y_EEUU,4.684285714285714,"Tasa del Tesoro de EE.UU. a 10 años (FRED DGS10, promedio del mes)",%,FRED (St. Louis Fed),indicador,mean
 2026-09-01,TASA_10Y_EEUU,4.9890476190476205,"Tasa del Tesoro de EE.UU. a 10 años (FRED DGS10, promedio del mes)",%,FRED (St. Louis Fed),indicador,mean
 2026-10-01,TASA_10Y_EEUU,5.1309523809523805,"Tasa del Tesoro de EE.UU. a 10 años (FRED DGS10, promedio del mes)",%,FRED (St. Louis Fed),indicador,mean
+2026-11-01,TASA_10Y_EEUU,4.966842105263158,"Tasa del Tesoro de EE.UU. a 10 años (FRED DGS10, promedio del mes)",%,FRED (St. Louis Fed),indicador,mean
 2016-06-01,TCR_CCL,57.494361348227315,"Tipo de cambio real bilateral con EE.UU., dólar CCL (promedio del período = 100)",índice (promedio del período = 100),Calculada: CCL (ArgentinaDatos) × IPC EE.UU. (FRED) ÷ IPC Argentina (BCRA/INDEC),precio,none
 2016-07-01,TCR_CCL,59.747231625753834,"Tipo de cambio real bilateral con EE.UU., dólar CCL (promedio del período = 100)",índice (promedio del período = 100),Calculada: CCL (ArgentinaDatos) × IPC EE.UU. (FRED) ÷ IPC Argentina (BCRA/INDEC),precio,none
 2016-08-01,TCR_CCL,59.26066287267705,"Tipo de cambio real bilateral con EE.UU., dólar CCL (promedio del período = 100)",índice (promedio del período = 100),Calculada: CCL (ArgentinaDatos) × IPC EE.UU. (FRED) ÷ IPC Argentina (BCRA/INDEC),precio,none
@@ -8406,3 +8427,4 @@ fecha,variable,valor,etiqueta,unidad,fuente,tipo,agregacion
 2026-08-01,VIX,15.229523809523808,"VIX, volatilidad implícita del S&P 500 (FRED VIXCLS, promedio del mes)",puntos,FRED (St. Louis Fed),indicador,mean
 2026-09-01,VIX,15.775454545454544,"VIX, volatilidad implícita del S&P 500 (FRED VIXCLS, promedio del mes)",puntos,FRED (St. Louis Fed),indicador,mean
 2026-10-01,VIX,16.89590909090909,"VIX, volatilidad implícita del S&P 500 (FRED VIXCLS, promedio del mes)",puntos,FRED (St. Louis Fed),indicador,mean
+2026-11-01,VIX,23.732380952380954,"VIX, volatilidad implícita del S&P 500 (FRED VIXCLS, promedio del mes)",puntos,FRED (St. Louis Fed),indicador,mean
