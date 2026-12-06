@@ -19,10 +19,12 @@ Requisitos: plotly>=6.1, kaleido>=1.0 y un Chrome/Chromium instalado (en Streaml
 En Windows/macOS conviene instalar una vez los .ttf de Saira Semi Condensed (doble clic > Instalar).
 """
 import copy
+import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import textwrap
 from datetime import date
 from pathlib import Path
@@ -59,27 +61,54 @@ DEFAULT_FORMATO, DEFAULT_TEMA = next(iter(FORMATOS)), next(iter(TEMAS))
 _fonts_ready = False
 
 
+def fonts_available():
+    """True si la carpeta ./fonts trae los TTF de Saira (si falta, el PNG sale con una fuente genérica)."""
+    return bool(list(FONT_DIR.glob("SairaSemiCondensed-*.ttf")))
+
+
+def _copy_fonts():
+    """Copia los TTF a ~/.local/share/fonts (y refresca la caché si hay fc-cache)."""
+    dest = Path.home() / ".local" / "share" / "fonts" / "mtaurus"
+    dest.mkdir(parents=True, exist_ok=True)
+    copied = False
+    for p in sorted(FONT_DIR.glob("SairaSemiCondensed-*.ttf")):
+        target = dest / p.name
+        if not target.exists():
+            shutil.copy2(p, target)
+            copied = True
+    if copied and shutil.which("fc-cache"):
+        subprocess.run(["fc-cache", "-f", str(dest)], check=False, capture_output=True, timeout=60)
+
+
+def _fontconfig_env():
+    """Plan B que no depende de HOME ni de fc-cache: un fonts.conf propio que suma ./fonts a las fuentes del
+    sistema, apuntado con FONTCONFIG_FILE (Chrome/kaleido lo hereda al arrancar)."""
+    if os.environ.get("FONTCONFIG_FILE"):
+        return
+    base = next((c for c in ("/etc/fonts/fonts.conf", "/usr/local/etc/fonts/fonts.conf") if Path(c).exists()), None)
+    cache = Path(tempfile.gettempdir()) / "mtaurus-fontconfig-cache"
+    cache.mkdir(parents=True, exist_ok=True)
+    conf = Path(tempfile.gettempdir()) / "mtaurus-fonts.conf"
+    conf.write_text(
+        '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig>'
+        + (f"<include ignore_missing=\"yes\">{base}</include>" if base else "")
+        + f"<dir>{FONT_DIR}</dir><cachedir>{cache}</cachedir></fontconfig>", encoding="utf-8")
+    os.environ["FONTCONFIG_FILE"] = str(conf)
+
+
 def install_system_fonts():
-    """Linux: deja las fuentes visibles para kaleido/Chrome. Falla en silencio (idempotente)."""
+    """Linux: deja las fuentes visibles para kaleido/Chrome. Hay que correrlo ANTES de la primera exportación."""
     global _fonts_ready
     if _fonts_ready:
         return
     _fonts_ready = True
-    try:
-        if not sys.platform.startswith("linux"):
-            return
-        dest = Path.home() / ".local" / "share" / "fonts" / "mtaurus"
-        dest.mkdir(parents=True, exist_ok=True)
-        copied = False
-        for p in sorted(FONT_DIR.glob("SairaSemiCondensed-*.ttf")):
-            target = dest / p.name
-            if not target.exists():
-                shutil.copy2(p, target)
-                copied = True
-        if copied and shutil.which("fc-cache"):
-            subprocess.run(["fc-cache", "-f", str(dest)], check=False, capture_output=True, timeout=60)
-    except Exception:
-        pass
+    if not sys.platform.startswith("linux") or not fonts_available():
+        return
+    for step in (_copy_fonts, _fontconfig_env):
+        try:
+            step()
+        except Exception:
+            pass
 
 
 def twitter_fig(fig, subtitulo="", fuente=FUENTE_REM, formato=DEFAULT_FORMATO, tema=DEFAULT_TEMA):
@@ -190,6 +219,9 @@ def export_ui(st, fig, subtitulo="", fuente=FUENTE_REM):
     title = (fig.layout.title.text or "") if fig.layout.title is not None else ""
     firma = (formato, tema, title, subtitulo)
     with st.expander("🐦 Exportar para Twitter"):
+        if not fonts_available():
+            st.warning("Falta la carpeta `fonts/` con Saira Semi Condensed: el PNG saldrá con una tipografía genérica. "
+                       "Copiá `SairaSemiCondensed-*.ttf` desde el repo Sarasa.")
         if st.button("Preparar imagen", key=f"{key}_btn", help=f"{formato} · {tema}"):
             try:
                 with st.spinner("Generando imagen…"):
