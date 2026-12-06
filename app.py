@@ -12,6 +12,7 @@ import plotly.graph_objects as go
 import streamlit as st
 from plotly.colors import sample_colorscale
 
+import twitter_export as tw  # exportación de gráficos a PNG para Twitter (estilo Sarasa)
 import macro_tab  # pestaña «Contexto macro-financiero» (usa data/macro.csv de fetch_macro.py)
 
 DATA = Path(__file__).parent / "data"
@@ -228,8 +229,17 @@ def style(fig):
     return fig
 
 
-def show(fig):
+TW_SUB = ""   # subtítulo de las exportaciones a Twitter (variable · unidad · período); se completa tras los filtros
+
+
+def show(fig, macro=False):
+    """Muestra la figura y, debajo, el expander «Exportar para Twitter». macro=True: pestañas con selectores propios."""
     st.plotly_chart(style(fig), width="stretch")
+    tw.export_ui(st, fig, "" if macro else TW_SUB, tw.FUENTE_MACRO if macro else tw.FUENTE_REM)
+
+
+def show_macro(fig):
+    show(fig, macro=True)
 
 
 def unit_label(unidad):
@@ -260,6 +270,7 @@ except FileNotFoundError as ex:
 # ---------------------------------------------------------------- sidebar (con estado en la URL)
 qp = st.query_params
 st.sidebar.markdown('<div class="rem-kicker">REM · Proyecciones vs. realidad</div>', unsafe_allow_html=True)
+tw.reset(st)
 st.sidebar.header("Filtros")
 variables = sorted(LONG["variable"].unique())
 if "variable" not in st.session_state and qp.get("v") in variables:
@@ -309,6 +320,9 @@ else:
         h0, h1 = hmin, hmax
     ee = e0[e0["horizonte_meses"].between(h0, h1)]
 een = with_naive(ee, tipo) if not ee.empty else ee.assign(naive=np.nan, naive_err=np.nan, naive_abs=np.nan)
+
+TW_SUB = f"{VAR_NAMES.get(variable, variable)} · {unidad} · {TIPO_LABEL.get(tipo, tipo)} · relevamientos {r0} a {r1}"
+tw.sidebar_controls(st.sidebar)
 
 # ---------------------------------------------------------------- encabezado
 st.markdown(
@@ -701,23 +715,23 @@ with t_tie:
 
 # ---------------------------------------------------------------- contexto macro-financiero
 with t_mac:
-    macro_tab.render(ERR, DATA, VAR_NAMES, show, unit_label)
+    macro_tab.render(ERR, DATA, VAR_NAMES, show_macro, unit_label)
 
 # ---------------------------------------------------------------- cruce de series macro entre si
 with t_crx:
-    macro_tab.render_cruce(DATA, show)
+    macro_tab.render_cruce(DATA, show_macro)
 
 # ---------------------------------------------------------------- dolar y tipo de cambio real
 with t_tcr:
-    macro_tab.render_tcr(DATA, show)
+    macro_tab.render_tcr(DATA, show_macro)
 
 # ---------------------------------------------------------------- termometro de presion cambiaria
 with t_ter:
-    macro_tab.render_termometro(DATA, show)
+    macro_tab.render_termometro(DATA, show_macro)
 
 # ---------------------------------------------------------------- tension de mercado (panel de alerta)
 with t_ten:
-    macro_tab.render_tension(DATA, show)
+    macro_tab.render_tension(DATA, show_macro)
 
 # ---------------------------------------------------------------- metodologia y limites
 with t_met:
