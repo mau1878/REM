@@ -19,6 +19,9 @@ import macro_tab  # pestaña «Contexto macro-financiero» (usa data/macro.csv d
 DATA = Path(__file__).parent / "data"
 KEY = ["relevamiento", "variable", "unidad_norm", "periodo_tipo", "fecha_objetivo"]
 NIVELES = {"TC_NOMINAL", "EXPORTACIONES", "IMPORTACIONES"}
+# aclaración de qué serie es exactamente (va en el subtítulo de las exportaciones de la pestaña de evolución)
+VAR_DESC = {"TC_NOMINAL": "Mayorista (Com. A 3500), promedio mensual"}
+MESES_ES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 APROX_TASA = {"TASA_LEBAC35", "TASA_PASE7", "TASA_LELIQ"}
 TIPO_LABEL = {"mes": "Mensual", "trim": "Trimestral", "anio": "Anual (cierre/promedio del año)",
               "prox_12m": "Próximos 12 meses", "prox_24m": "Próximos 24 meses (12 a 24)"}
@@ -213,6 +216,27 @@ def instr_legend(fig, d, symbols=False):
                                                  symbol=INSTR_SYM[k] if symbols else "circle")))
 
 
+def es_date_ticks(fig):
+    """Etiquetas de fecha en castellano («ene 2024») en todos los ejes X con fechas (plotly/kaleido las ponen en inglés)."""
+    xs = []
+    for tr in fig.data:
+        if getattr(tr, "x", None) is not None and len(tr.x):
+            v = pd.to_datetime(pd.Series(list(tr.x)), errors="coerce").dropna()
+            if len(v) and not pd.api.types.is_numeric_dtype(pd.Series(list(tr.x))):
+                xs.append(v)
+    if not xs:
+        return fig
+    v = pd.concat(xs)
+    lo, hi = v.min(), v.max()
+    meses = (hi.year - lo.year) * 12 + hi.month - lo.month
+    paso = 3 if meses <= 30 else 6 if meses <= 72 else 12 if meses <= 150 else 24
+    ticks = [t for t in pd.date_range(lo.to_period("Y").to_timestamp(), hi + pd.DateOffset(months=1), freq="MS")
+             if (t.month - 1) % paso == 0 and lo - pd.DateOffset(months=1) <= t <= hi + pd.DateOffset(months=1)]
+    txt = [f"{MESES_ES[t.month - 1]} {t.year}" if paso < 12 else str(t.year) for t in ticks]
+    fig.update_xaxes(tickvals=ticks, ticktext=txt)
+    return fig
+
+
 def esc(t):
     """Escapa HTML y '$' (st.markdown lo interpretaria como LaTeX)."""
     return html.escape(str(t)).replace("$", "&#36;")
@@ -327,7 +351,7 @@ else:
 een = with_naive(ee, tipo) if not ee.empty else ee.assign(naive=np.nan, naive_err=np.nan, naive_abs=np.nan)
 
 TW_SUB = f"{VAR_NAMES.get(variable, variable)} · {unidad} · {TIPO_LABEL.get(tipo, tipo)} · relevamientos {r0} a {r1}"
-TW_SUB_SV = f"{unidad} · {TIPO_LABEL.get(tipo, tipo)} · relevamientos {r0} a {r1}"   # sin la variable (ya va en el título)
+TW_SUB_SV = (f"{VAR_DESC[variable]} · " if variable in VAR_DESC else "") + f"{unidad} · {TIPO_LABEL.get(tipo, tipo)} · relevamientos {r0} a {r1}"   # sin la variable (ya va en el título)
 tw.sidebar_controls(st.sidebar)
 
 # ---------------------------------------------------------------- encabezado
@@ -548,14 +572,21 @@ with t_evo:
         fig.update_yaxes(title_text=unidad, row=1, col=1) if err_panel else fig.update_layout(yaxis_title=unidad)
         if err_panel:
             de = d.dropna(subset=["real", "mediana"])
-            err = de["real"] - de["mediana"]
+            pct = variable in NIVELES   # niveles (TC, expo, impo): error en % del observado, comparable en el tiempo
+            err = (de["real"] - de["mediana"]) / de["real"].abs() * 100 if pct else de["real"] - de["mediana"]
             fig.add_trace(go.Bar(x=xf(de["fecha_objetivo"], tipo), y=err, name="Observado − REM", showlegend=False,
                                  marker=dict(color=np.where(err > 0, REAL, ACCENT), line=dict(width=0)),
                                  customdata=de["relevamiento"],
-                                 hovertemplate="Relevamiento %{customdata}<br>Observado − REM: %{y:+,.2f}<extra></extra>"),
+                                 hovertemplate="Relevamiento %{customdata}<br>Observado − REM: %{y:+,.2f}"
+                                               + ("%" if pct else "") + "<extra></extra>"),
                           row=2, col=1)
             fig.add_hline(y=0, line=dict(color="rgba(127,127,127,.6)", width=1), row=2, col=1)
-            fig.update_yaxes(title_text="Observado − REM", zeroline=False, row=2, col=1)
+            fig.update_yaxes(title_text="Observado − REM" + (" (%)" if pct else ""), zeroline=False,
+                             ticksuffix="%" if pct else None, row=2, col=1)
+            if pct:
+                fig.for_each_annotation(lambda a: a.update(text=("Error del pronóstico en % del observado: (observado − REM) / observado "
+                                                  "(rojo: el REM subestimó · verde: sobreestimó)"))
+                                        if (a.text or "").startswith("Error del pronóstico") else None)
             fig.update_xaxes(title_text="Período objetivo", row=2, col=1)
             fig.update_xaxes(showticklabels=True, row=1, col=1)   # fechas también bajo el panel de arriba
         else:
@@ -590,6 +621,8 @@ with t_evo:
     fig.update_layout(hovermode="x unified" if modo != "Por período objetivo" else "closest",
                       legend=dict(orientation="h", y=-0.2),
                       height=700 if modo == "Horizonte fijo vs. real" and err_panel else 520)
+    if not annual_axis:
+        es_date_ticks(fig)
     show(fig, sub=TW_SUB_SV)
     st.caption({
         "Por período objetivo": "Cada punto es un relevamiento distinto que proyecta el **mismo** período; la línea roja punteada es lo que "
