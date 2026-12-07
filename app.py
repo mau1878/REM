@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 import streamlit as st
 from plotly.colors import sample_colorscale
 
@@ -179,10 +180,13 @@ def xf(s, tipo):  # anual: eje en anios enteros (no en 31-dic)
     return s.dt.year if tipo == "anio" else s
 
 
-def add_hitos(fig, annual=False):
+def add_hitos(fig, annual=False, desde=None, hasta=None):
+    """desde/hasta (Timestamp, opcional): solo los hitos dentro de ese rango de fechas."""
     if not st.session_state.get("show_hitos", True):
         return fig
     for _, r in load_hitos().iterrows():
+        if (desde is not None and r["fecha"] < desde) or (hasta is not None and r["fecha"] > hasta):
+            continue
         x = int(r["fecha"].year) if annual else r["fecha"].isoformat()
         fig.add_shape(type="line", x0=x, x1=x, y0=0, y1=1, yref="paper",
                       line=dict(color="rgba(150,150,150,0.6)", dash="dot", width=1))
@@ -519,6 +523,11 @@ with t_evo:
         d = view[view["horizonte_meses"] == hsel].sort_values("fecha_objetivo")
         annual_axis = tipo == "anio"
         x = xf(d["fecha_objetivo"], tipo)
+        err_panel = st.checkbox("Mostrar panel de error (real − REM)", value=True, key=f"errp|{ctx}")
+        if err_panel:   # 2 paneles con el eje X compartido; los trazos sin row= van al panel de arriba
+            fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.68, 0.32], vertical_spacing=0.07,
+                                subplot_titles=("", "Error del pronóstico: real − REM (rojo: el REM subestimó · "
+                                                    "verde: sobreestimó)"))
         if d["p10"].notna().any():
             band(fig, x, d["p10"], d["p90"])
         cd = np.stack([d["relevamiento"], d["real"], d["real"] - d["mediana"]], axis=-1)
@@ -526,12 +535,27 @@ with t_evo:
                                  line=dict(color=REM_C), marker=dict(color=mcolors(d, REM_C), size=8), customdata=cd,
                                  hovertemplate="Relevamiento %{customdata[0]}<br>Mediana: %{y:,.2f}<br>Real: "
                                                "%{customdata[1]:,.2f}<br>Error: %{customdata[2]:+,.2f}<extra></extra>"))
-        if not realr.empty:
-            fig.add_trace(go.Scatter(x=xf(realr["fecha_objetivo"], tipo), y=realr["real"], mode="lines+markers",
+        rng = (d["fecha_objetivo"].min(), d["fecha_objetivo"].max()) if not d.empty else (None, None)
+        realh = realr if d.empty else realr[realr["fecha_objetivo"].between(*rng)]
+        if not realh.empty:
+            fig.add_trace(go.Scatter(x=xf(realh["fecha_objetivo"], tipo), y=realh["real"], mode="lines+markers",
                                      name="Real", line=dict(color=REAL, width=3)))
         instr_legend(fig, d)
-        fig.update_layout(title=f"Lo que el REM proyectaba {hsel} meses antes vs. lo que pasó",
-                          xaxis_title="Período objetivo", yaxis_title=unidad)
+        fig.update_layout(title=f"Lo que el REM proyectaba {hsel} meses antes vs. lo que pasó")
+        fig.update_yaxes(title_text=unidad, row=1, col=1) if err_panel else fig.update_layout(yaxis_title=unidad)
+        if err_panel:
+            de = d.dropna(subset=["real", "mediana"])
+            err = de["real"] - de["mediana"]
+            fig.add_trace(go.Bar(x=xf(de["fecha_objetivo"], tipo), y=err, name="Real − REM", showlegend=False,
+                                 marker=dict(color=np.where(err > 0, REAL, ACCENT), line=dict(width=0)),
+                                 customdata=de["relevamiento"],
+                                 hovertemplate="Relevamiento %{customdata}<br>Real − REM: %{y:+,.2f}<extra></extra>"),
+                          row=2, col=1)
+            fig.add_hline(y=0, line=dict(color="rgba(127,127,127,.6)", width=1), row=2, col=1)
+            fig.update_yaxes(title_text="Real − REM", zeroline=False, row=2, col=1)
+            fig.update_xaxes(title_text="Período objetivo", row=2, col=1)
+        else:
+            fig.update_layout(xaxis_title="Período objetivo")
         if annual_axis:
             fig.update_xaxes(dtick=1)
 
@@ -553,12 +577,15 @@ with t_evo:
         if annual_axis:
             fig.update_xaxes(dtick=1)
 
-    if modo != "Por período objetivo":
+    if modo == "Horizonte fijo vs. real":
+        add_hitos(fig, annual=annual_axis, desde=rng[0], hasta=rng[1])
+    elif modo != "Por período objetivo":
         add_hitos(fig, annual=annual_axis)
     else:
         add_hitos(fig, annual=False)
     fig.update_layout(hovermode="x unified" if modo != "Por período objetivo" else "closest",
-                      legend=dict(orientation="h", y=-0.2), height=520)
+                      legend=dict(orientation="h", y=-0.2),
+                      height=700 if modo == "Horizonte fijo vs. real" and err_panel else 520)
     show(fig)
     st.caption({
         "Por período objetivo": "Cada punto es un relevamiento distinto que proyecta el **mismo** período; la línea roja punteada es lo que "
