@@ -581,7 +581,9 @@ with t_evo:
                                                + ("%" if pct else "") + "<extra></extra>"),
                           row=2, col=1)
             fig.add_hline(y=0, line=dict(color="rgba(127,127,127,.6)", width=1), row=2, col=1)
-            fig.update_yaxes(title_text="Observado − REM" + (" (%)" if pct else ""), zeroline=False,
+            # unidad del error: % del observado (niveles), pp (variables en %) o la unidad propia de la variable
+            eu = "%" if pct else "pp" if "%" in str(unidad) else str(unidad)
+            fig.update_yaxes(title_text=f"Observado − REM ({eu})", zeroline=False,
                              ticksuffix="%" if pct else None, row=2, col=1)
             if pct:
                 fig.for_each_annotation(lambda a: a.update(text=("Error del pronóstico en % del observado: (observado − REM) / observado "
