@@ -236,10 +236,11 @@ def style(fig):
 TW_SUB = ""   # subtítulo de las exportaciones a Twitter (variable · unidad · período); se completa tras los filtros
 
 
-def show(fig, macro=False):
-    """Muestra la figura y, debajo, el expander «Exportar para Twitter». macro=True: pestañas con selectores propios."""
+def show(fig, macro=False, sub=None):
+    """Muestra la figura y, debajo, el expander «Exportar para Twitter». macro=True: pestañas con selectores propios.
+    sub: subtítulo de la exportación (por defecto TW_SUB)."""
     st.plotly_chart(style(fig), width="stretch")
-    tw.export_ui(st, fig, "" if macro else TW_SUB, tw.FUENTE_MACRO if macro else tw.FUENTE_REM)
+    tw.export_ui(st, fig, "" if macro else (TW_SUB if sub is None else sub), tw.FUENTE_MACRO if macro else tw.FUENTE_REM)
 
 
 def show_macro(fig):
@@ -326,6 +327,7 @@ else:
 een = with_naive(ee, tipo) if not ee.empty else ee.assign(naive=np.nan, naive_err=np.nan, naive_abs=np.nan)
 
 TW_SUB = f"{VAR_NAMES.get(variable, variable)} · {unidad} · {TIPO_LABEL.get(tipo, tipo)} · relevamientos {r0} a {r1}"
+TW_SUB_SV = f"{unidad} · {TIPO_LABEL.get(tipo, tipo)} · relevamientos {r0} a {r1}"   # sin la variable (ya va en el título)
 tw.sidebar_controls(st.sidebar)
 
 # ---------------------------------------------------------------- encabezado
@@ -453,6 +455,7 @@ with t_evo:
                  "Último relevamiento (fan chart)"]
     modo = st.radio("Vista", modos, horizontal=True)
     fig = go.Figure()
+    vname = VAR_NAMES.get(variable, variable)   # la variable va en el título: se identifica de un vistazo
     band = lambda f, x, lo, hi: (f.add_trace(go.Scatter(x=x, y=hi, mode="lines", line=dict(width=0),
                                                         showlegend=False, hoverinfo="skip")),
                                  f.add_trace(go.Scatter(x=x, y=lo, mode="lines", line=dict(width=0), fill="tonexty",
@@ -472,14 +475,14 @@ with t_evo:
         fig.add_trace(go.Scatter(x=d["rel_dt"], y=d["mediana"], mode="lines+markers", name="Mediana REM",
                                  line=dict(color=REM_C), marker=dict(color=mcolors(d, REM_C), size=8), customdata=cd,
                                  hovertemplate="Relevamiento %{x|%Y-%m}<br>Mediana: %{y:,.2f}<br>p10–p90: "
-                                               "%{customdata[0]:,.2f} – %{customdata[1]:,.2f}<br>Real: "
+                                               "%{customdata[0]:,.2f} – %{customdata[1]:,.2f}<br>Observado: "
                                                "%{customdata[2]:,.2f}<br>Error: %{customdata[3]:+,.2f}<extra></extra>"))
         instr_legend(fig, d)
         real = d["real"].dropna()
         if not real.empty:
             fig.add_hline(y=real.iloc[0], line=dict(color=REAL, dash="dash", width=2),
-                          annotation_text=f"Real: {real.iloc[0]:,.2f}", annotation_position="top left")
-        fig.update_layout(title=f"Qué proyectaba cada relevamiento para {fmt_obj(obj, tipo)}",
+                          annotation_text=f"Observado: {real.iloc[0]:,.2f}", annotation_position="top left")
+        fig.update_layout(title=f"{vname}: qué proyectaba cada relevamiento para {fmt_obj(obj, tipo)}",
                           xaxis_title="Relevamiento", yaxis_title=unidad)
 
     elif modo == "Trayectorias por relevamiento":
@@ -504,13 +507,13 @@ with t_evo:
         annual_axis = tipo == "anio"
         if not realr.empty:
             fig.add_trace(go.Scatter(x=xf(realr["fecha_objetivo"], tipo), y=realr["real"], mode="lines+markers",
-                                     name="Real", line=dict(color=REAL, width=3.5)))
+                                     name="Observado", line=dict(color=REAL, width=3.5)))
         cols = sample_colorscale("Viridis", [i / max(len(sel) - 1, 1) for i in range(len(sel))])
         for r, c_ in zip(sorted(sel), cols):  # violeta (viejos) -> amarillo (recientes)
             d = view[view["relevamiento"] == r].sort_values("fecha_objetivo")
             fig.add_trace(go.Scatter(x=xf(d["fecha_objetivo"], tipo), y=d["mediana"], mode="lines+markers",
                                      name=f"REM {r}" + (f" · {d['instrumento'].iloc[0]}" if "instrumento" in d and d["instrumento"].notna().any() else ""), line=dict(width=1.8, color=c_), marker=dict(size=5)))
-        fig.update_layout(title="Trayectorias proyectadas (mediana) vs. real", xaxis_title="Período objetivo",
+        fig.update_layout(title=f"{vname}: trayectorias proyectadas (mediana) vs. observado", xaxis_title="Período objetivo",
                           yaxis_title=unidad)
         if annual_axis:
             fig.update_xaxes(dtick=1)
@@ -523,37 +526,38 @@ with t_evo:
         d = view[view["horizonte_meses"] == hsel].sort_values("fecha_objetivo")
         annual_axis = tipo == "anio"
         x = xf(d["fecha_objetivo"], tipo)
-        err_panel = st.checkbox("Mostrar panel de error (real − REM)", value=True, key=f"errp|{ctx}")
+        err_panel = st.checkbox("Mostrar panel de error (observado − REM)", value=True, key=f"errp|{ctx}")
         if err_panel:   # 2 paneles con el eje X compartido; los trazos sin row= van al panel de arriba
-            fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.68, 0.32], vertical_spacing=0.07,
-                                subplot_titles=("", "Error del pronóstico: real − REM (rojo: el REM subestimó · "
+            fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.68, 0.32], vertical_spacing=0.11,
+                                subplot_titles=("", "Error del pronóstico: observado − REM (rojo: el REM subestimó · "
                                                     "verde: sobreestimó)"))
         if d["p10"].notna().any():
             band(fig, x, d["p10"], d["p90"])
         cd = np.stack([d["relevamiento"], d["real"], d["real"] - d["mediana"]], axis=-1)
-        fig.add_trace(go.Scatter(x=x, y=d["mediana"], mode="lines+markers", name=f"REM a {hsel} meses",
+        fig.add_trace(go.Scatter(x=x, y=d["mediana"], mode="lines+markers", name=f"Mediana REM ({hsel} meses antes)",
                                  line=dict(color=REM_C), marker=dict(color=mcolors(d, REM_C), size=8), customdata=cd,
-                                 hovertemplate="Relevamiento %{customdata[0]}<br>Mediana: %{y:,.2f}<br>Real: "
+                                 hovertemplate="Relevamiento %{customdata[0]}<br>Mediana: %{y:,.2f}<br>Observado: "
                                                "%{customdata[1]:,.2f}<br>Error: %{customdata[2]:+,.2f}<extra></extra>"))
         rng = (d["fecha_objetivo"].min(), d["fecha_objetivo"].max()) if not d.empty else (None, None)
         realh = realr if d.empty else realr[realr["fecha_objetivo"].between(*rng)]
         if not realh.empty:
             fig.add_trace(go.Scatter(x=xf(realh["fecha_objetivo"], tipo), y=realh["real"], mode="lines+markers",
-                                     name="Real", line=dict(color=REAL, width=3)))
+                                     name="Observado", line=dict(color=REAL, width=3)))
         instr_legend(fig, d)
-        fig.update_layout(title=f"Lo que el REM proyectaba {hsel} meses antes vs. lo que pasó")
+        fig.update_layout(title=f"{vname}: lo que el REM proyectaba {hsel} meses antes vs. lo que pasó")
         fig.update_yaxes(title_text=unidad, row=1, col=1) if err_panel else fig.update_layout(yaxis_title=unidad)
         if err_panel:
             de = d.dropna(subset=["real", "mediana"])
             err = de["real"] - de["mediana"]
-            fig.add_trace(go.Bar(x=xf(de["fecha_objetivo"], tipo), y=err, name="Real − REM", showlegend=False,
+            fig.add_trace(go.Bar(x=xf(de["fecha_objetivo"], tipo), y=err, name="Observado − REM", showlegend=False,
                                  marker=dict(color=np.where(err > 0, REAL, ACCENT), line=dict(width=0)),
                                  customdata=de["relevamiento"],
-                                 hovertemplate="Relevamiento %{customdata}<br>Real − REM: %{y:+,.2f}<extra></extra>"),
+                                 hovertemplate="Relevamiento %{customdata}<br>Observado − REM: %{y:+,.2f}<extra></extra>"),
                           row=2, col=1)
             fig.add_hline(y=0, line=dict(color="rgba(127,127,127,.6)", width=1), row=2, col=1)
-            fig.update_yaxes(title_text="Real − REM", zeroline=False, row=2, col=1)
+            fig.update_yaxes(title_text="Observado − REM", zeroline=False, row=2, col=1)
             fig.update_xaxes(title_text="Período objetivo", row=2, col=1)
+            fig.update_xaxes(showticklabels=True, row=1, col=1)   # fechas también bajo el panel de arriba
         else:
             fig.update_layout(xaxis_title="Período objetivo")
         if annual_axis:
@@ -566,13 +570,13 @@ with t_evo:
         x = xf(d["fecha_objetivo"], tipo)
         if not realr.empty:
             fig.add_trace(go.Scatter(x=xf(realr["fecha_objetivo"], tipo), y=realr["real"], mode="lines",
-                                     name="Real (histórico)", line=dict(color=REAL, width=3)))
+                                     name="Observado (histórico)", line=dict(color=REAL, width=3)))
         if d["p10"].notna().any():
             band(fig, x, d["p10"], d["p90"])
         fig.add_trace(go.Scatter(x=x, y=d["mediana"], mode="lines+markers", name=f"Mediana REM {last}",
                                  line=dict(color=REM_C), marker=dict(color=mcolors(d, REM_C), size=8)))
         instr_legend(fig, d)
-        fig.update_layout(title=f"Proyecciones del último relevamiento ({last}) y real histórico",
+        fig.update_layout(title=f"{vname}: proyecciones del último relevamiento ({last}) y observado histórico",
                           xaxis_title="Período objetivo", yaxis_title=unidad)
         if annual_axis:
             fig.update_xaxes(dtick=1)
@@ -586,7 +590,7 @@ with t_evo:
     fig.update_layout(hovermode="x unified" if modo != "Por período objetivo" else "closest",
                       legend=dict(orientation="h", y=-0.2),
                       height=700 if modo == "Horizonte fijo vs. real" and err_panel else 520)
-    show(fig)
+    show(fig, sub=TW_SUB_SV)
     st.caption({
         "Por período objetivo": "Cada punto es un relevamiento distinto que proyecta el **mismo** período; la línea roja punteada es lo que "
                                 "finalmente pasó y la banda azul clara el rango p10–p90. Si la línea azul se acerca a la roja a medida que se acerca "
