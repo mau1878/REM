@@ -1,7 +1,7 @@
 serie,id,descripcion,unidad,periodicidad,desde,hasta,n,descargado
-IPC_MENSUAL,27,Inflación mensual.,En porcentaje,M,2016-01-31,2026-11-30,131,2026-12-16
-IPC_INTERANUAL,28,Inflación interanual.,En porcentaje,M,2016-01-31,2026-11-30,131,2026-12-16
-TC_MAYORISTA,5,Tipo de cambio mayorista de referencia,Pesos argentinos por dólar estadounidense,D,2016-01-04,2026-12-15,2662,2026-12-16
-BADLAR,7,Tasa de interés BADLAR de bancos privados,En porcentaje nominal anual,D,2016-01-04,2026-12-14,2661,2026-12-16
-TAMAR,44,Tasa de interes TAMAR de bancos privados ,En porcentaje nominal anual,D,2024-10-01,2026-12-14,528,2026-12-16
-TASA_POLITICA,160,Tasas de interés de política monetaria,En porcentaje nominal anual,D,2016-01-04,2025-07-10,2318,2026-12-16
+IPC_MENSUAL,27,Inflación mensual.,En porcentaje,M,2016-01-31,2026-11-30,131,2026-12-26
+IPC_INTERANUAL,28,Inflación interanual.,En porcentaje,M,2016-01-31,2026-11-30,131,2026-12-26
+TC_MAYORISTA,5,Tipo de cambio mayorista de referencia,Pesos argentinos por dólar estadounidense,D,2016-01-04,2026-12-24,2669,2026-12-26
+BADLAR,7,Tasa de interés BADLAR de bancos privados,En porcentaje nominal anual,D,2016-01-04,2026-12-23,2668,2026-12-26
+TAMAR,44,Tasa de interes TAMAR de bancos privados ,En porcentaje nominal anual,D,2024-10-01,2026-12-23,535,2026-12-26
+TASA_POLITICA,160,Tasas de interés de política monetaria,En porcentaje nominal anual,D,2016-01-04,2025-07-10,2318,2026-12-26
