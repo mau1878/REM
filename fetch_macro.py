@@ -6,7 +6,9 @@ Genera data/macro.csv en formato largo (una fila por variable y mes):
 
 Fuentes:
   * BCRA, API Estadisticas Monetarias v4.0 (series diarias -> se agregan a mes).
-  * datos.gob.ar, API de Series de Tiempo (Balance Cambiario y comercio exterior del INDEC, ya mensual; terminos de intercambio, trimestral).
+  * BCRA, API Sector Externo - Mercado de cambios v1: Balance Cambiario de los ultimos MC_MESES meses (sale antes que en
+    datos.gob.ar). Si falla, queda lo de datos.gob.ar y lo ya guardado.
+  * datos.gob.ar, API de Series de Tiempo (historia del Balance Cambiario y comercio exterior del INDEC, ya mensual; terminos de intercambio, trimestral).
   * ArgentinaDatos (terceros, NO oficial): dolar CCL, MEP (bolsa), blue y riesgo pais. Si falla, se conserva lo ya guardado.
   * FRED (St. Louis Fed, CSV abierto): IPC de EE.UU. (CPIAUCSL) y precios de cobre, soja y WTI. Cuenta como fuente de terceros.
   * FRED, series DIARIAS (promedio del mes): indice amplio del dolar (DTWEXBGS), real brasileño (DEXBZUS), tasa a 10 años de EE.UU. (DGS10),
@@ -57,6 +59,19 @@ BCRA = "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias"
 DATOS = "https://apis.datos.gob.ar/series/api/series/"
 ARGDATOS = "https://api.argentinadatos.com/v1"
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv"
+BCRA_MC = "https://api.bcra.gob.ar/indicadorescambiarios/v1"  # mercado de cambios / balance cambiario
+MC_MESES = 14  # meses recientes que se piden a BCRA_MC (cubre revisiones; la historia sale de datos.gob.ar)
+# variable -> codigo de concepto del balance cambiario (USD mn)
+MC_BALANCE = {
+    "CC_CAMBIARIA": 1013, "CC_BIENES": 1014, "CC_SERVICIOS": 1017, "INTERESES_EGR": 1023, "RENTAS_ING": 1025, "RENTAS_EGR": 1026,
+    "CK_CAMBIARIA": 2003, "CF_TOTAL": 3014, "IED_NETA": 3015, "PORTAFOLIO_NETO": 3018, "PRESTAMOS_ING": 3022,
+    "PRESTAMOS_EGR": 3023, "FMI_TOTAL": 3024, "ORG_BILAT_TOTAL": 3027, "FAE_PRIV_NETA": 3030, "FAE_PRIV_INGRESOS": 3031,
+    "FAE_PRIV_EGRESOS": 3032, "CANJE": 3033, "SF_FAE": 3034, "SP_FAE": 3035, "TITULOS_VALORES": 3036, "SP_OTRAS": 3037,
+    "OTROS_NETOS": 3038,
+}
+# variable -> numero de sector del exportador (concepto 1002 de /sectores, en USD)
+MC_SECTORES = {"COBROS_EXPO_TOTAL": 0, "COBROS_EXPO_GAS": 10, "COBROS_EXPO_METALES_COMUNES": 18, "COBROS_EXPO_MINERIA": 19,
+               "COBROS_EXPO_AGRO": 20, "COBROS_EXPO_PETROLEO": 23}
 ACTUALS = DATA / "actuals_monthly.csv"  # lo escribe fetch_actuals.py (serie IPC_MENSUAL, var. % mensual)
 BLANDAS = ("argdatos", "fred", "fred_d", "manual", "local")  # fuentes cuya falla conserva lo previo en vez de abortar
 ICA = "datos.gob.ar (INDEC, Intercambio Comercial Argentino)"
@@ -359,6 +374,80 @@ def fetch_ipc_local(_id, _start):
     return idx[idx.index >= pd.Timestamp(_start)]
 
 
+def _mc_filas(o, sector=None):
+    """Recorre el JSON de BCRA_MC (arbol de rubros / sectores) y devuelve (sector, codigo, monto) sin depender del envoltorio."""
+    if isinstance(o, list):
+        for x in o:
+            yield from _mc_filas(x, sector)
+    elif isinstance(o, dict):
+        sector = o.get("sector", sector)
+        if "codigo" in o and "monto" in o:
+            try:
+                yield sector, int(o["codigo"]), float(o["monto"])
+            except (TypeError, ValueError):
+                pass
+        for x in o.values():
+            if isinstance(x, (dict, list)):
+                yield from _mc_filas(x, sector)
+
+
+def fetch_mc(today):
+    """Balance cambiario reciente desde la API del BCRA: {variable: pd.Series en USD mn}. Un mes sin publicar llega vacio o
+    todo en cero y se descarta. Nunca aborta: si falla, se usa datos.gob.ar y lo ya guardado."""
+    acum, errores = {}, 0
+    fin = pd.Timestamp(today).to_period("M")
+    for k in range(MC_MESES, 0, -1):
+        per = fin - k
+        p = f"{per.year}{per.month:02d}"
+        try:
+            bal = {c: m for _, c, m in _mc_filas(http_json(f"{BCRA_MC}/balance", {"periodo": p}, retries=2))}
+            if not any(bal.values()):
+                continue
+            vals = {v: bal[c] for v, c in MC_BALANCE.items() if c in bal}
+            if "CF_TOTAL" in vals and "CK_CAMBIARIA" in vals:
+                vals["CKF_TOTAL"] = vals["CF_TOTAL"] + vals["CK_CAMBIARIA"]
+        except Exception as e:  # noqa: BLE001
+            print(f"AVISO BCRA_MC balance {p}: {e}")
+            errores += 1
+            if errores >= 3:
+                break
+            continue
+        try:
+            filas = _mc_filas(http_json(f"{BCRA_MC}/sectores", {"periodo": p, "codigoConcepto": 1002}, retries=2))
+            sec = {int(s): m for s, c, m in filas if c == 1002 and s is not None}
+            if sec.get(0):
+                vals.update({v: sec[n] / 1e6 for v, n in MC_SECTORES.items() if n in sec})
+        except Exception as e:  # noqa: BLE001
+            print(f"AVISO BCRA_MC sectores {p}: {e}")
+        for v, x in vals.items():
+            acum.setdefault(v, {})[per.to_timestamp()] = x
+    out = {v: pd.Series(d).sort_index() for v, d in acum.items()}
+    if out:
+        print(f"BCRA_MC: balance cambiario hasta {max(s.index.max() for s in out.values()):%Y-%m}")
+    return out
+
+
+def fetch_balance(sp, mc, cache):
+    """Serie del balance cambiario: manda BCRA_MC, despues datos.gob.ar y por ultimo lo guardado."""
+    v = sp["var"]
+    try:
+        datos = fetch_datos(sp["id"], START)
+    except Exception:  # noqa: BLE001
+        if v not in mc:
+            raise
+        datos = _to_series([])
+    if v not in mc:
+        previo = cache[cache["variable"] == v].set_index("fecha")["valor"] if len(cache) else None
+        # meses que solo trajo BCRA_MC en una corrida anterior (datos.gob.ar todavia no los tiene)
+        if previo is not None and len(datos) and v in MC_BALANCE.keys() | MC_SECTORES.keys() | {"CKF_TOTAL"}:
+            datos = datos.combine_first(previo[previo.index > datos.index.max()])
+        return datos
+    s = mc[v].combine_first(datos)
+    if len(cache):
+        s = s.combine_first(cache[cache["variable"] == v].set_index("fecha")["valor"])
+    return s.sort_index()
+
+
 # ---------------------------------------------------------------- agregacion mensual
 def to_monthly(s, agg, today):
     """Diario -> mensual (inicio de mes). Se descarta el mes en curso: un mes incompleto no es comparable."""
@@ -555,6 +644,7 @@ def main(argv=None):
     cache = pd.read_csv(OUT, parse_dates=["fecha"]) if OUT.exists() else pd.DataFrame()
     got, daily, frescas, pendientes, fuentes_extra = {}, {}, set(), [], {}
     fallos_oficiales, avisos = [], []
+    mc = fetch_mc(today)
 
     for sp in SERIES:
         v = sp["var"]
@@ -566,7 +656,9 @@ def main(argv=None):
             if sp["src"] == "bcra":
                 raw = fetch_bcra(sp["id"], START, end)
             elif sp["src"] == "datos":
-                raw = fetch_datos(sp["id"], START)
+                raw = fetch_balance(sp, mc, cache)
+                if v in mc:
+                    fuentes_extra[v] = "BCRA (Mercado de cambios, API); historia: datos.gob.ar"
             elif sp["src"] == "fred":
                 raw = fetch_fred(sp["id"], START)
             elif sp["src"] == "fred_d":
