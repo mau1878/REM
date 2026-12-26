@@ -2,7 +2,7 @@ name: Ingesta mensual
 
 on:
   schedule:
-    - cron: "0 12 15 * *"   # dia 15, 12:00 UTC (09:00 ART): REM ya publicado (inicio de mes) e IPC INDEC (~mitad de mes)
+    - cron: "0 12 8,15 * *"   # días 8 y 15, 12:00 UTC (09:00 ART): REM apenas publicado y luego IPC INDEC   # dia 15, 12:00 UTC (09:00 ART): REM ya publicado (inicio de mes) e IPC INDEC (~mitad de mes)
   workflow_dispatch:
 
 permissions:
